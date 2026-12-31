@@ -394,7 +394,7 @@ B站去广告Proto = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|a
 高德横幅 = type=http-response,pattern=^https?:\/\/sns\.amap\.com\/ws\/msgbox\/pull,requires-body=true,script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/amap.js
 起点去广告 = type=http-response,pattern=^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(v4\/client\/getsplashscreen|v2\/(deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(client\/getconf$|bookshelf\/getHoverAdv|adv\/getadvlistbatch\?positions=iOS_tab)),script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/qidian.js,requires-body=true
 X网页版去广告 = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js, requires-body=true
-YouTube去广告 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next),requires-body=1,binary-body-mode=1,max-size=2097152,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/youtube.js
+YouTube去广告 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{\"captionLang\":\"off\",\"blockUpload\":false,\"blockImmersive\":false,\"blockShorts\":false,\"debug\":false}"
 
 [Map Local]
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action data-type=text data="{}" header="Content-Type:application/json"
@@ -406,4 +406,6 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=text data="{}" header="Content-Type:application/json"
 
 [MITM]
+enable = true
+h2 = true
 hostname = %APPEND% *.google.cn,g.cn,www.g.cn,google.cn,www.google.cn,api.weibo.cn,api.weibo.com,weibointl.api.weibo.cn,api.zhihu.com,www.zhihu.com,appcloud2.zhihu.com,m-cloud.zhihu.com,page-info.zhihu.com,api.m.jd.com,guide-acs.m.taobao.com,poplayer.template.alibaba.com,acs.m.goofish.com,g-acs.m.goofish.com,api.pinduoduo.com,api.yangkeduo.com,edith.xiaohongshu.com,www.xiaohongshu.com,app.bilibili.com,grpc.biliapi.net,apissl.gifshow.com,apissl.ksapisrv.com,az2-api.ksapisrv.com,az2-api-js.gifshow.com,az2-api-idc.ksapisrv.com,az4-api.ksapisrv.com,az4-api-idc.ksapisrv.com,az2-live.ksapisrv.com,wmapi.meituan.com,img.meituan.net,s3plus.meituan.net,flowplus.meituan.net,app.dewu.com,acs.m.taobao.com,amdc.m.taobao.com,sh-gateway.shihuo.cn,static.shihuocdn.cn,m5.amap.com,m5-zb.amap.com,sns.amap.com,cover.baidu.com,baichuan.baidu.com,afd.baidu.com,mobads.baidu.com,api.taptapdada.com,magev6.if.qidian.com,mp.weixin.qq.com,us.l.qq.com,y.gtimg.cn,music.y.qq.com,ipv4.music.163.com,interface.music.163.com,interface3.music.163.com,interface9.music.163.com,x.com,youtubei.googleapis.com,*-spclient.spotify.com,spclient.wg.spotify.com,gae2-spclient.spotify.com
