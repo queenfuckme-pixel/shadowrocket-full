@@ -196,6 +196,8 @@ URL-REGEX,"^http:\/\/106\.55\.220\.18:8053\/httpdns\/",REJECT
 URL-REGEX,"^http:\/\/139\.196\.12\.179:8053\/httpdns\/",REJECT
 
 [URL Rewrite]
+# 知乎开屏广告（commercial_api launch 接口直接拒绝）
+^https?:\/\/api\.zhihu\.com\/commercial_api\/(?:real_time_)?launch_v2 - reject
 # google.cn / g.cn 跳转修正（Sukka）
 ^https?://(www\.)?(g|google)\.cn https://www.google.com 307
 # 拼多多开屏（fmz200）
